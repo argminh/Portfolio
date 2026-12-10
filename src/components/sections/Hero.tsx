@@ -45,7 +45,7 @@ export default function Hero() {
               transition={{ delay: 0.6 }}
             >
               Passionate about applying machine learning, AI, and statistical methods to solve complex problems.
-              Currently working as a Specialist Data Scientist at BHP, supporting asset performance analytics in mining operations.
+              Currently working as a Specialist Data Scientist at BHP, building reliability data products and asset performance analytics for mining operations.
             </motion.p>
 
             <motion.div

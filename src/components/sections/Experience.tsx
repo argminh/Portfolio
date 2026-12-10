@@ -8,16 +8,19 @@ import { HiBriefcase } from "react-icons/hi";
 export default function Experience() {
   const experiences = [
     {
-      title: "Specialist Data Scientist (Contractor)",
+      title: "Specialist Data Scientist",
       company: "BHP",
       duration: "Aug 2026 - Present",
       location: "Brisbane, Australia",
       responsibilities: [
+        "Manage the lifecycle of maintenance and reliability data products, from solution design and pipeline development to operational support and continuous improvement",
+        "Ensure the reliability, quality, and availability of data assets by proactively resolving pipeline issues and implementing preventative controls",
+        "Partner with business stakeholders to deliver new features, optimise existing solutions, and translate operational requirements into scalable data and analytics capabilities",
         "Support the Value Engineering team in assessing asset performance across Copper South Australia (CuSA) production operations",
         "Identify and close performance gaps through data-driven analysis of production processes",
-        "Apply hypothesis testing on key operational strategies to identify key performance drivers (KPDs) influencing production performance",
+        "Apply hypothesis testing on key operational strategies to identify key performance drivers (KPDs) influencing production performance, informing potential uplift opportunities",
         "Collaborate with the System Dynamics team, Product Owners, and Scrum Masters to test simulation hypotheses and validate modelling assumptions within an agile delivery framework",
-        "Contribute to shared code repositories across multiple projects within the same asset-focused portfolio",
+        "Contribute to shared code repositories across multiple projects within the same asset-focused portfolio, supporting consistency and reuse of analytical approaches",
       ],
       technologies: ["Python", "SQL", "Git", "Jupyter Notebook", "Azure DevOps"],
     },
@@ -29,8 +32,10 @@ export default function Experience() {
       responsibilities: [
         "Led design and delivery of a production ML system for catastrophe claims forecasting, shifting operations from reactive to proactive day-one visibility of claim volumes during live events",
         "Applied a combination of machine learning and actuarial methods to significantly improve early forecasting accuracy across multiple catastrophe types",
+        "Liaised directly with insurer and internal stakeholders to identify opportunities for ML and data science, translating business requirements into technical solutions",
         "Developed automated geographic detection of catastrophe-affected areas using weather data, achieving 95%+ recall",
         "Built and maintained dashboards and reporting for internal and client-facing use during live catastrophe events",
+        "Automated recurring data and analysis workflows, reducing manual effort and improving consistency across reporting",
         "Presented system architecture, validation approach, and business impact to CEO and COO on delivery",
         "Provided technical guidance and mentorship to junior data scientists and analysts",
       ],
@@ -49,6 +54,18 @@ export default function Experience() {
         "Conducted rate change analysis and financial forecasting, presenting recommendations to senior leadership",
       ],
       technologies: ["Python", "R", "SQL", "GCP", "Vertex AI", "SAS", "MapInfo", "Git", "Jupyter Notebook"],
+    },
+    {
+      title: "Teaching Assistant",
+      company: "University of Queensland",
+      duration: "Feb 2021 - Nov 2021",
+      location: "Brisbane, Australia",
+      responsibilities: [
+        "Ran tutorials and practicals for STAT1201 Analysis of Scientific Data, COSC2500 Numerical Methods in Computational Science, STAT2004 Statistical Modelling & Analysis, and STAT3500 Problems & Applications in Modern Statistics",
+        "Provided technical and IT support for online and on-campus lectures",
+        "Offered academic support to first and second-year students, and marked assessments and assignments",
+      ],
+      technologies: ["Statistics", "Numerical Methods", "Teaching"],
     },
   ];
 
