@@ -105,6 +105,7 @@ export default function Skills() {
                   className="px-2.5 py-1 font-mono text-xs rounded-md border border-accent/50 bg-accent-soft text-accent-strong"
                 >
                   {skill}
+                  <span className="sr-only"> (core, used daily)</span>
                 </li>
               ))}
               {group.skills.map((skill) => (

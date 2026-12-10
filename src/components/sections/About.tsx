@@ -8,7 +8,7 @@ const credentials = [
     heading: "Education",
     items: [
       { title: "Bachelor of Mathematics (Statistics major)", detail: "University of Queensland · GPA 6.6/7" },
-      { title: "Master of Data Science (coursework)", detail: "University of Queensland · partially completed" },
+      { title: "Master of Data Science", detail: "University of Queensland · some coursework completed, degree not awarded" },
     ],
   },
   {
