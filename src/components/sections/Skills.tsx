@@ -114,6 +114,7 @@ export default function Skills() {
                   className="px-2.5 py-1 font-mono text-xs rounded-md border border-line bg-raised/60 text-ink/80"
                 >
                   {skill}
+                  <span className="sr-only"> (working knowledge)</span>
                 </li>
               ))}
             </ul>
