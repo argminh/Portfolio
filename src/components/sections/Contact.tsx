@@ -12,14 +12,14 @@ export default function Contact() {
       icon: HiMail,
       label: "Email",
       value: "Get in touch",
-      href: "mailto:trangalt@proton.me",
+      href: "mailto:minh.ngn@protonmail.com",
       color: "text-accent",
     },
     {
       icon: SiLinkedin,
       label: "LinkedIn",
       value: "Connect with me",
-      href: "https://linkedin.com/in/minh-ngn",
+      href: "https://linkedin.com/in/minhimal",
       color: "text-accent",
     },
     {

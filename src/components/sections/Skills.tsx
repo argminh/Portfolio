@@ -2,94 +2,120 @@
 
 import { motion } from "framer-motion";
 import Section from "@/components/ui/Section";
-import { SiPython, SiJavascript, SiReact, SiNextdotjs, SiPostgresql, SiGit, SiDocker, SiTailwindcss } from "react-icons/si";
+
+type SkillGroup = {
+  category: string;
+  blurb: string;
+  // Skills listed in `core` are highlighted as day-to-day tools.
+  core: string[];
+  skills: string[];
+};
+
+const skillGroups: SkillGroup[] = [
+  {
+    category: "Programming",
+    blurb: "Languages I write analysis and production code in.",
+    core: ["Python", "SQL"],
+    skills: ["R", "SAS", "MATLAB", "LaTeX"],
+  },
+  {
+    category: "Machine Learning & Data Science",
+    blurb: "Modelling libraries, from gradient boosting to deep learning.",
+    core: ["Scikit-Learn", "LightGBM", "XGBoost", "Pandas"],
+    skills: ["PyTorch", "TensorFlow", "Keras", "NumPy", "Matplotlib", "Streamlit"],
+  },
+  {
+    category: "Methods & Techniques",
+    blurb: "How I approach problems, drawn from pricing, forecasting and operations work.",
+    core: ["Hypothesis testing", "GLMs", "Forecasting"],
+    skills: ["A/B testing", "SHAP explainability", "Actuarial methods", "Simulation validation", "Feature engineering"],
+  },
+  {
+    category: "Mathematical Foundations",
+    blurb: "The statistics and maths underneath the models.",
+    core: ["Statistical modelling"],
+    skills: ["Probabilistic models", "Stochastic processes", "Numerical linear algebra", "Computational mathematics"],
+  },
+  {
+    category: "Cloud & Data Platforms",
+    blurb: "Where the data lives and where models get trained.",
+    core: ["Snowflake", "GCP"],
+    skills: ["Vertex AI", "AWS SageMaker", "SSMS", "HEX"],
+  },
+  {
+    category: "AI Tools & NLP",
+    blurb: "Building with LLMs and agentic tooling.",
+    core: ["Claude Code"],
+    skills: ["LlamaIndex", "Model Context Protocol", "Microsoft Foundry (Azure AI Foundry)"],
+  },
+  {
+    category: "BI & Visualisation",
+    blurb: "Dashboards and reporting for internal and client-facing use.",
+    core: ["Power BI"],
+    skills: ["DAX", "SSRS"],
+  },
+  {
+    category: "Geospatial & Location Intelligence",
+    blurb: "Spatial features and catastrophe-area detection.",
+    core: ["GeoPandas"],
+    skills: ["MapInfo (GIS)"],
+  },
+  {
+    category: "Development & Delivery",
+    blurb: "Version control, notebooks and agile delivery tooling.",
+    core: ["Git", "Azure DevOps", "VS Code"],
+    skills: ["GitHub", "GitLab", "Bitbucket", "Jupyter", "Jira", "Confluence", "Linear", "Kiro IDE"],
+  },
+];
 
 export default function Skills() {
-  const skillCategories = [
-    {
-      category: "Programming Languages",
-      skills: [
-        { name: "Python", icon: SiPython, level: 95 },
-        { name: "SQL", icon: SiPostgresql, level: 90 },
-        { name: "R", level: 80 },
-        { name: "MATLAB", level: 80 },
-      ],
-    },
-    {
-      category: "Machine Learning & Data Science",
-      skills: [
-        { name: "LightGBM / XGBoost", level: 90 },
-        { name: "PyTorch / TensorFlow", level: 85 },
-        { name: "Scikit-Learn", level: 90 },
-        { name: "SHAP / Model Explainability", level: 85 },
-      ],
-    },
-    {
-      category: "Cloud & Data Platforms",
-      skills: [
-        { name: "GCP / Vertex AI", level: 80 },
-        { name: "Snowflake / HEX", level: 80 },
-        { name: "AWS Sagemaker", level: 75 },
-        { name: "SSMS / SSRS", level: 85 },
-      ],
-    },
-    {
-      category: "Business Intelligence & Visualisation",
-      skills: [
-        { name: "Power BI / DAX", level: 90 },
-        { name: "Dashboard Development", level: 85 },
-        { name: "Git / Azure DevOps", icon: SiGit, level: 90 },
-        { name: "Bitbucket / Jira / Confluence", level: 85 },
-      ],
-    },
-    {
-      category: "AI Tools & NLP",
-      skills: [
-        { name: "LlamaIndex Framework", level: 80 },
-        { name: "Claude Code / MCP Servers", level: 80 },
-        { name: "Microsoft Foundry (Azure AI Foundry)", level: 75 },
-        { name: "Prompt Engineering", level: 80 },
-      ],
-    },
-  ];
-
   return (
-    <Section id="skills" number="03" title="Skills" subtitle="Technologies I specialise in">
-      <div className="grid md:grid-cols-2 gap-6">
-        {skillCategories.map((category, catIndex) => (
+    <Section id="skills" number="03" title="Skills" subtitle="The toolkit I bring to a problem, grouped by what it's for">
+      <div className="flex items-center gap-5 mb-8 font-mono text-xs uppercase tracking-wider text-muted">
+        <span className="flex items-center gap-2">
+          <span className="w-2 h-2 rounded-full bg-accent" aria-hidden="true"></span>
+          Core, used daily
+        </span>
+        <span className="flex items-center gap-2">
+          <span className="w-2 h-2 rounded-full border border-line bg-raised" aria-hidden="true"></span>
+          Working knowledge
+        </span>
+      </div>
+
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {skillGroups.map((group, index) => (
           <motion.div
-            key={catIndex}
+            key={group.category}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: catIndex * 0.1 }}
-            className="bg-surface rounded-2xl p-6 md:p-7 border border-line"
+            transition={{ duration: 0.5, delay: (index % 3) * 0.08 }}
+            className="group flex flex-col bg-surface rounded-2xl p-6 border border-line transition-colors duration-300 hover:border-accent/50"
           >
-            <h3 className="text-xl font-semibold mb-5 text-ink">
-              {category.category}
-            </h3>
-            <div className="space-y-5">
-              {category.skills.map((skill, skillIndex) => (
-                <div key={skillIndex}>
-                  <div className="flex justify-between items-center mb-2">
-                    <div className="flex items-center gap-2">
-                      {skill.icon && <skill.icon size={20} className="text-accent" />}
-                      <span className="font-medium text-ink/90">{skill.name}</span>
-                    </div>
-                    <span className="font-mono text-xs text-muted">{skill.level}%</span>
-                  </div>
-                  <div className="h-1.5 bg-raised rounded-full overflow-hidden">
-                    <motion.div
-                      className="h-full rounded-full bg-gradient-to-r from-accent to-accent-strong"
-                      initial={{ width: 0 }}
-                      whileInView={{ width: `${skill.level}%` }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 1, delay: catIndex * 0.1 + skillIndex * 0.1 }}
-                    ></motion.div>
-                  </div>
-                </div>
-              ))}
+            <div className="flex items-baseline gap-3 mb-2">
+              <span className="font-mono text-xs text-accent">{String(index + 1).padStart(2, "0")}</span>
+              <h3 className="text-xl font-semibold text-ink leading-snug">{group.category}</h3>
             </div>
+            <p className="text-sm text-muted leading-relaxed mb-5">{group.blurb}</p>
+
+            <ul className="flex flex-wrap gap-2" aria-label={`${group.category} skills`}>
+              {group.core.map((skill) => (
+                <li
+                  key={skill}
+                  className="px-2.5 py-1 font-mono text-xs rounded-md border border-accent/50 bg-accent-soft text-accent-strong"
+                >
+                  {skill}
+                </li>
+              ))}
+              {group.skills.map((skill) => (
+                <li
+                  key={skill}
+                  className="px-2.5 py-1 font-mono text-xs rounded-md border border-line bg-raised/60 text-ink/80"
+                >
+                  {skill}
+                </li>
+              ))}
+            </ul>
           </motion.div>
         ))}
       </div>

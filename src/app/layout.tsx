@@ -9,7 +9,7 @@ const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", displ
 
 export const metadata: Metadata = {
   title: "Portfolio | Minh Nguyen",
-  description: "Data Scientist specialising in geospatial analytics, machine learning, and catastrophe prediction",
+  description: "Specialist Data Scientist at BHP working across machine learning, statistical modelling and data products",
 };
 
 export default function RootLayout({
