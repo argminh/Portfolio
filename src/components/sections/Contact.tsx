@@ -13,27 +13,27 @@ export default function Contact() {
       label: "Email",
       value: "Get in touch",
       href: "mailto:trangalt@proton.me",
-      color: "text-red-500",
+      color: "text-accent",
     },
     {
       icon: SiLinkedin,
       label: "LinkedIn",
       value: "Connect with me",
       href: "https://linkedin.com/in/minh-ngn",
-      color: "text-blue-600",
+      color: "text-accent",
     },
     {
       icon: SiGithub,
       label: "GitHub",
       value: "View my code",
       href: "https://github.com/argminh",
-      color: "text-gray-800 dark:text-gray-200",
+      color: "text-accent",
     },
   ];
 
   return (
-    <Section id="contact" title="Let's Connect" subtitle="I'm open to new opportunities and collaborations">
-      <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+    <Section id="contact" number="05" title="Let's Connect" subtitle="I'm open to new opportunities and collaborations">
+      <div className="grid md:grid-cols-3 gap-6">
         {contacts.map((contact, index) => (
           <motion.a
             key={index}
@@ -44,12 +44,17 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: index * 0.1 }}
-            className="block"
+            className="block group"
           >
-            <GlassCard className="text-center hover:scale-105 transition-transform cursor-pointer">
-              <contact.icon size={48} className={`mx-auto mb-4 ${contact.color}`} />
-              <h3 className="text-lg font-bold mb-2">{contact.label}</h3>
-              <p className="text-sm text-gray-600 dark:text-gray-400 break-all">{contact.value}</p>
+            <GlassCard className="h-full cursor-pointer group-hover:-translate-y-1 group-hover:border-accent/50">
+              <span className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-accent-soft mb-6">
+                <contact.icon size={22} className={contact.color} />
+              </span>
+              <h3 className="text-2xl font-semibold mb-1">{contact.label}</h3>
+              <p className="text-muted break-all flex items-center gap-2">
+                {contact.value}
+                <span className="text-accent transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+              </p>
             </GlassCard>
           </motion.a>
         ))}

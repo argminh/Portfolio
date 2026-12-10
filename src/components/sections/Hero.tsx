@@ -6,12 +6,13 @@ import { HiDownload, HiArrowDown } from "react-icons/hi";
 
 export default function Hero() {
   return (
-    <section id="hero" className="min-h-screen flex items-center justify-center relative overflow-hidden pt-16 bg-gradient-to-br from-blue-50 to-purple-50 dark:from-gray-900 dark:to-gray-800">
-      {/* Animated Background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 via-purple-500/10 to-transparent dark:from-blue-900/20 dark:via-purple-900/20"></div>
+    <section id="hero" className="min-h-screen flex items-center justify-center relative overflow-hidden pt-16">
+      {/* Background: dot grid fading out, plus a soft copper glow */}
+      <div className="absolute inset-0 bg-dot-grid [mask-image:radial-gradient(ellipse_at_30%_40%,black_20%,transparent_70%)]" aria-hidden="true"></div>
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_15%,rgb(var(--c-accent)/0.16),transparent_45%),radial-gradient(circle_at_5%_95%,rgb(var(--c-sage)/0.10),transparent_40%)]" aria-hidden="true"></div>
 
       <div className="max-w-6xl mx-auto px-4 md:px-8 z-10">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
+        <div className="grid md:grid-cols-[1.15fr_0.85fr] gap-12 md:gap-16 items-center">
           {/* Text Content */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -19,17 +20,17 @@ export default function Hero() {
             transition={{ duration: 0.6 }}
           >
             <motion.h1
-              className="text-5xl md:text-7xl font-bold mb-4"
+              className="text-5xl md:text-7xl font-semibold leading-[1.05] mb-6 text-ink"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.2 }}
             >
               Hi, I&apos;m{" "}
-              <span className="text-gradient">Minh Nguyen</span>
+              <span className="italic font-normal text-accent">Minh Nguyen</span>
             </motion.h1>
 
             <motion.p
-              className="text-2xl md:text-3xl text-gray-700 dark:text-gray-300 mb-6"
+              className="font-mono text-sm md:text-base uppercase tracking-[0.2em] text-sage mb-6"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.4 }}
@@ -38,7 +39,7 @@ export default function Hero() {
             </motion.p>
 
             <motion.p
-              className="text-lg text-gray-600 dark:text-gray-400 mb-8"
+              className="text-lg leading-relaxed text-muted mb-10 max-w-xl"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.6 }}
@@ -48,7 +49,7 @@ export default function Hero() {
             </motion.p>
 
             <motion.div
-              className="flex flex-wrap gap-4"
+              className="flex flex-wrap items-center gap-3"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.8 }}
@@ -75,13 +76,13 @@ export default function Hero() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.4, duration: 0.6 }}
           >
-            <div className="relative w-full aspect-square max-w-md mx-auto">
-              <div className="absolute inset-0 bg-gradient-to-br from-blue-500 to-purple-500 rounded-full blur-3xl opacity-30"></div>
-              <div className="relative rounded-full p-2 glass h-full flex items-center justify-center">
+            <div className="relative w-full aspect-[4/5] max-w-sm mx-auto">
+              <div className="absolute inset-0 translate-x-4 translate-y-4 rounded-[2rem] border border-accent/60" aria-hidden="true"></div>
+              <div className="relative h-full rounded-[2rem] overflow-hidden border border-line bg-surface">
                 <img
                   src="/profile.jpg"
                   alt="Minh Nguyen"
-                  className="w-full h-full rounded-full object-cover"
+                  className="w-full h-full object-cover"
                 />
               </div>
             </div>
@@ -95,8 +96,8 @@ export default function Hero() {
         animate={{ y: [0, 10, 0] }}
         transition={{ duration: 2, repeat: Infinity }}
       >
-        <a href="#about" className="text-gray-600 dark:text-gray-400 hover:text-primary-500 transition-colors">
-          <HiArrowDown size={32} />
+        <a href="#about" className="text-muted hover:text-accent transition-colors">
+          <HiArrowDown size={26} />
         </a>
       </motion.div>
     </section>

@@ -6,12 +6,13 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 export default function Button({ variant = "primary", children, className = "", ...props }: ButtonProps) {
-  const baseStyles = "px-6 py-3 rounded-lg font-medium transition-all duration-300 transform hover:scale-105";
+  const baseStyles =
+    "inline-flex items-center px-6 py-3 rounded-full font-medium transition-all duration-300 hover:-translate-y-0.5";
 
   const variants = {
-    primary: "bg-gradient-to-r from-blue-600 to-purple-600 text-white hover:from-blue-700 hover:to-purple-700 shadow-lg hover:shadow-xl",
-    secondary: "bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-white hover:bg-gray-300 dark:hover:bg-gray-600",
-    outline: "border-2 border-blue-600 dark:border-blue-500 text-blue-600 dark:text-blue-400 hover:bg-blue-600 dark:hover:bg-blue-500 hover:text-white",
+    primary: "bg-accent text-accent-contrast hover:bg-accent-strong shadow-[0_10px_30px_-12px_rgb(var(--c-accent)/0.7)]",
+    secondary: "text-ink hover:text-accent underline-offset-4 hover:underline px-2",
+    outline: "border border-ink/25 text-ink hover:border-accent hover:text-accent",
   };
 
   return (

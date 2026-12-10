@@ -2,27 +2,79 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  scroll-behavior: smooth;
-}
+/* Ink & Copper theme. Values are RGB channels so Tailwind opacity modifiers work. */
+@layer base {
+  :root {
+    --c-canvas: 246 241 233;       /* warm paper */
+    --c-surface: 255 253 249;
+    --c-raised: 239 232 221;
+    --c-line: 226 216 202;
+    --c-ink: 28 26 23;
+    --c-muted: 107 100 91;
+    --c-accent: 168 74 37;         /* burnt copper */
+    --c-accent-strong: 138 58 27;
+    --c-accent-soft: 246 225 210;
+    --c-accent-contrast: 255 255 255;
+    --c-sage: 44 116 102;
+    color-scheme: light;
+  }
 
-body {
-  @apply bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100;
-  @apply transition-colors duration-300;
+  .dark {
+    --c-canvas: 15 17 21;          /* ink */
+    --c-surface: 23 26 33;
+    --c-raised: 31 35 44;
+    --c-line: 43 48 59;
+    --c-ink: 236 232 225;
+    --c-muted: 168 162 154;
+    --c-accent: 229 141 94;        /* copper */
+    --c-accent-strong: 242 168 124;
+    --c-accent-soft: 58 37 27;
+    --c-accent-contrast: 15 17 21;
+    --c-sage: 134 194 177;
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+  }
+
+  body {
+    @apply bg-canvas text-ink antialiased font-sans;
+    @apply transition-colors duration-300;
+  }
+
+  h1, h2, h3 {
+    @apply font-display tracking-tight;
+  }
+
+  ::selection {
+    @apply bg-accent text-accent-contrast;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-canvas rounded-md;
+  }
 }
 
 @layer utilities {
   .glass {
-    @apply bg-white/10 dark:bg-white/5;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    @apply border border-white/20 dark:border-white/10;
+    @apply bg-canvas/75 border-b border-line/70;
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
   }
 
   .text-gradient {
-    @apply bg-gradient-to-r from-blue-600 to-purple-600;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    @apply text-accent;
+  }
+
+  /* Faint dot grid, a quiet nod to maps and plots. */
+  .bg-dot-grid {
+    background-image: radial-gradient(rgb(var(--c-ink) / 0.09) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.2em] text-accent;
   }
 }

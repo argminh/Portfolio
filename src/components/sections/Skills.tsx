@@ -54,8 +54,8 @@ export default function Skills() {
   ];
 
   return (
-    <Section id="skills" title="Skills" subtitle="Technologies I specialise in">
-      <div className="grid md:grid-cols-2 gap-8">
+    <Section id="skills" number="03" title="Skills" subtitle="Technologies I specialise in">
+      <div className="grid md:grid-cols-2 gap-6">
         {skillCategories.map((category, catIndex) => (
           <motion.div
             key={catIndex}
@@ -63,24 +63,24 @@ export default function Skills() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: catIndex * 0.1 }}
-            className="bg-white dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700"
+            className="bg-surface rounded-2xl p-6 md:p-7 border border-line"
           >
-            <h3 className="text-xl font-bold mb-4 text-blue-600 dark:text-blue-400">
+            <h3 className="text-xl font-semibold mb-5 text-ink">
               {category.category}
             </h3>
-            <div className="space-y-4">
+            <div className="space-y-5">
               {category.skills.map((skill, skillIndex) => (
                 <div key={skillIndex}>
                   <div className="flex justify-between items-center mb-2">
                     <div className="flex items-center gap-2">
-                      {skill.icon && <skill.icon size={20} className="text-blue-600 dark:text-blue-400" />}
-                      <span className="font-medium">{skill.name}</span>
+                      {skill.icon && <skill.icon size={20} className="text-accent" />}
+                      <span className="font-medium text-ink/90">{skill.name}</span>
                     </div>
-                    <span className="text-sm text-gray-600 dark:text-gray-400">{skill.level}%</span>
+                    <span className="font-mono text-xs text-muted">{skill.level}%</span>
                   </div>
-                  <div className="h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+                  <div className="h-1.5 bg-raised rounded-full overflow-hidden">
                     <motion.div
-                      className="h-full bg-gradient-to-r from-blue-600 to-purple-600"
+                      className="h-full rounded-full bg-gradient-to-r from-accent to-accent-strong"
                       initial={{ width: 0 }}
                       whileInView={{ width: `${skill.level}%` }}
                       viewport={{ once: true }}
