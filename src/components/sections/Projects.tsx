@@ -3,10 +3,22 @@
 import { motion } from "framer-motion";
 import Section from "@/components/ui/Section";
 import Card from "@/components/ui/Card";
-import { HiExternalLink, HiCode } from "react-icons/hi";
+import { HiExternalLink, HiCode, HiLockClosed } from "react-icons/hi";
+
+type Project = {
+  title: string;
+  description: string;
+  technologies: string[];
+  comingSoon: boolean;
+  github?: string;
+  demo?: string;
+  // Shown instead of a Code link while the repository is private.
+  privateRepo?: boolean;
+  status?: string;
+};
 
 export default function Projects() {
-  const projects = [
+  const projects: Project[] = [
     {
       title: "Portfolio Website",
       description: "Modern, responsive portfolio website built with Next.js 14, TypeScript, and Tailwind CSS. Features dark mode, smooth animations with Framer Motion, and glassmorphism UI elements.",
@@ -14,10 +26,12 @@ export default function Projects() {
       comingSoon: false,
     },
     {
-      title: "Data Quality & Model Monitoring Tool",
-      description: "Assessing dataset modelability and detecting model drift. Features leakage detection, impact estimation, and LLM-powered diagnostics.",
-      technologies: ["Python", "LLMs", "Data Quality"],
-      comingSoon: true,
+      title: "Quest Atlas",
+      description: "A personal app that turns everyday tasks into quests. Each one earns XP and air miles to fly a 3D globe to dream destinations, with a crew of AI agents to delegate research, life admin and meal planning to.",
+      technologies: ["TypeScript", "Vite", "Globe.gl", "AI Agents"],
+      comingSoon: false,
+      privateRepo: true,
+      status: "In progress",
     },
     {
       title: "More Projects",
@@ -44,6 +58,12 @@ export default function Projects() {
                 {project.comingSoon && (
                   <span className="text-sm" role="img" aria-label="Coming soon">🚧</span>
                 )}
+                {project.status && (
+                  <span className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-sage">
+                    <span className="w-1.5 h-1.5 rounded-full bg-sage" aria-hidden="true"></span>
+                    {project.status}
+                  </span>
+                )}
               </div>
               <h3 className="text-2xl font-semibold mb-3">{project.title}</h3>
 
@@ -64,6 +84,12 @@ export default function Projects() {
 
               {!project.comingSoon && (
                 <div className="flex gap-4">
+                  {project.privateRepo && (
+                    <span className="flex items-center gap-2 text-muted">
+                      <HiLockClosed size={18} aria-hidden="true" />
+                      <span>Private repo</span>
+                    </span>
+                  )}
                   {project.github && (
                     <a
                       href={project.github}
