@@ -5,21 +5,21 @@ import Section from "@/components/ui/Section";
 
 export default function About() {
   return (
-    <Section id="about" title="About Me" subtitle="From mathematics to data science">
+    <Section id="about" number="01" title="About Me" subtitle="From mathematics to data science">
       <motion.div
-        className="grid md:grid-cols-2 gap-8"
+        className="grid md:grid-cols-2 gap-10 md:gap-16"
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
       >
         <div>
-          <h3 className="text-2xl font-bold mb-4">My Journey</h3>
-          <p className="text-gray-600 dark:text-gray-400 mb-4">
+          <h3 className="text-2xl font-semibold mb-5">My Journey</h3>
+          <p className="text-muted leading-relaxed mb-4">
             With a Bachelor of Mathematics (Statistics major, GPA 6.6/7) and currently pursuing a Master of Data Science
             at University of Queensland, I&apos;ve built a strong foundation in statistical modelling, machine learning, and computational mathematics.
           </p>
-          <p className="text-gray-600 dark:text-gray-400">
+          <p className="text-muted leading-relaxed">
             Currently a Specialist Data Scientist at BHP, I support the Value Engineering team in assessing asset performance
             across mining operations. My work spans hypothesis testing, simulation validation, and data-driven identification
             of production uplift opportunities — combining rigorous statistical methods with agile delivery practices.
@@ -27,22 +27,22 @@ export default function About() {
         </div>
 
         <div>
-          <h3 className="text-2xl font-bold mb-4">What I Do</h3>
-          <ul className="space-y-3 text-gray-600 dark:text-gray-400">
-            <li className="flex items-start">
-              <span className="text-blue-600 dark:text-blue-400 mr-2">▹</span>
+          <h3 className="text-2xl font-semibold mb-5">What I Do</h3>
+          <ul className="divide-y divide-line border-y border-line text-muted leading-relaxed">
+            <li className="flex items-start py-3.5">
+              <span className="text-accent mr-3 font-mono" aria-hidden="true">→</span>
               <span>Build predictive models using ensemble methods and deep learning</span>
             </li>
-            <li className="flex items-start">
-              <span className="text-blue-600 dark:text-blue-400 mr-2">▹</span>
+            <li className="flex items-start py-3.5">
+              <span className="text-accent mr-3 font-mono" aria-hidden="true">→</span>
               <span>Develop geospatial analytics and location intelligence solutions</span>
             </li>
-            <li className="flex items-start">
-              <span className="text-blue-600 dark:text-blue-400 mr-2">▹</span>
+            <li className="flex items-start py-3.5">
+              <span className="text-accent mr-3 font-mono" aria-hidden="true">→</span>
               <span>Design data pipelines and visualisation dashboards</span>
             </li>
-            <li className="flex items-start">
-              <span className="text-blue-600 dark:text-blue-400 mr-2">▹</span>
+            <li className="flex items-start py-3.5">
+              <span className="text-accent mr-3 font-mono" aria-hidden="true">→</span>
               <span>Use statistical analysis to validate and explain model outputs</span>
             </li>
           </ul>

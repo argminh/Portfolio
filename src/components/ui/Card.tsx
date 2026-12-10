@@ -10,10 +10,10 @@ export default function Card({ children, className = "", hover = false }: CardPr
   return (
     <div
       className={`
-        rounded-lg p-6
-        bg-white dark:bg-gray-800
-        border border-gray-200 dark:border-gray-700
-        ${hover ? "transition-all duration-300 hover:shadow-xl hover:-translate-y-2 hover:border-blue-500 dark:hover:border-blue-400" : ""}
+        rounded-2xl p-6 md:p-7
+        bg-surface
+        border border-line
+        ${hover ? "transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-[0_18px_40px_-24px_rgb(var(--c-accent)/0.45)]" : ""}
         ${className}
       `}
     >

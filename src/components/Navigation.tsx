@@ -27,8 +27,8 @@ export default function Navigation() {
       <div className="max-w-6xl mx-auto px-4 md:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
-          <a href="#hero" className="text-2xl font-bold text-gradient">
-            Portfolio
+          <a href="#hero" className="font-display text-2xl font-semibold text-ink">
+            Portfolio<span className="text-accent">.</span>
           </a>
 
           {/* Desktop Navigation */}
@@ -37,7 +37,7 @@ export default function Navigation() {
               <a
                 key={link.href}
                 href={link.href}
-                className="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                className="relative text-sm text-muted hover:text-ink transition-colors after:absolute after:left-0 after:-bottom-1 after:h-px after:w-0 after:bg-accent after:transition-all hover:after:w-full"
               >
                 {link.label}
               </a>
@@ -47,7 +47,7 @@ export default function Navigation() {
             {mounted && (
               <button
                 onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                className="p-2 rounded-lg bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
+                className="p-2 rounded-full border border-line text-muted hover:text-accent hover:border-accent/60 transition-colors"
                 aria-label="Toggle theme"
               >
                 {theme === "dark" ? <HiSun size={20} /> : <HiMoon size={20} />}
@@ -60,7 +60,7 @@ export default function Navigation() {
             {mounted && (
               <button
                 onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                className="p-2 rounded-lg bg-gray-200 dark:bg-gray-700"
+                className="p-2 rounded-full border border-line text-muted"
                 aria-label="Toggle theme"
               >
                 {theme === "dark" ? <HiSun size={20} /> : <HiMoon size={20} />}
@@ -68,7 +68,7 @@ export default function Navigation() {
             )}
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="p-2"
+              className="p-2 text-ink"
               aria-label="Toggle menu"
             >
               {isOpen ? <HiX size={24} /> : <HiMenu size={24} />}
@@ -83,7 +83,7 @@ export default function Navigation() {
               <a
                 key={link.href}
                 href={link.href}
-                className="block py-2 text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400"
+                className="block py-2.5 border-b border-line/60 last:border-0 text-muted hover:text-accent"
                 onClick={() => setIsOpen(false)}
               >
                 {link.label}

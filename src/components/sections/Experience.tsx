@@ -53,63 +53,62 @@ export default function Experience() {
   ];
 
   return (
-    <Section id="experience" title="Experience" subtitle="My professional journey">
-      <div className="relative">
-        {/* Timeline Line */}
-        <div className="hidden md:block absolute left-1/2 transform -translate-x-1/2 h-full w-0.5 bg-gradient-to-b from-blue-600 to-purple-600"></div>
-
+    <Section id="experience" number="02" title="Experience" subtitle="My professional journey">
+      <ol className="relative border-l border-line ml-2 md:ml-0">
         {experiences.map((exp, index) => (
-          <motion.div
+          <motion.li
             key={index}
-            className="mb-8 md:mb-12"
+            className="relative pl-8 md:pl-12 pb-12 last:pb-0"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: index * 0.2 }}
+            transition={{ duration: 0.6, delay: index * 0.15 }}
           >
-            <div className="md:grid md:grid-cols-2 md:gap-8">
-              <div className={index % 2 === 0 ? "md:text-right" : "md:col-start-2"}>
-                <Card hover className="relative">
-                  {/* Timeline Node */}
-                  <div className="hidden md:block absolute top-8 w-4 h-4 bg-blue-600 rounded-full border-4 border-white dark:border-gray-900" style={{
-                    [index % 2 === 0 ? "right" : "left"]: "-2.5rem",
-                  }}></div>
+            {/* Timeline node */}
+            <span
+              className={`absolute -left-[7px] top-8 w-3.5 h-3.5 rounded-full border-2 border-canvas ${
+                index === 0 ? "bg-accent ring-4 ring-accent/20" : "bg-line"
+              }`}
+              aria-hidden="true"
+            ></span>
 
-                  <div className="flex items-center gap-2 mb-2">
-                    <HiBriefcase className="text-blue-600 dark:text-blue-400" size={24} />
-                    <h3 className="text-2xl font-bold">{exp.title}</h3>
-                  </div>
-
-                  <p className="text-xl text-blue-600 dark:text-blue-400 mb-1">{exp.company}</p>
-                  <p className="text-gray-600 dark:text-gray-400 mb-4">
-                    {exp.duration} • {exp.location}
-                  </p>
-
-                  <ul className="space-y-2 mb-4 text-gray-600 dark:text-gray-400">
-                    {exp.responsibilities.map((resp, i) => (
-                      <li key={i} className="flex items-start">
-                        <span className="text-blue-600 dark:text-blue-400 mr-2">•</span>
-                        <span>{resp}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="flex flex-wrap gap-2">
-                    {exp.technologies.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-3 py-1 text-sm bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-full"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </Card>
+            <Card hover>
+              <div className="md:flex md:items-start md:justify-between md:gap-6 mb-4">
+                <div>
+                  <h3 className="text-2xl font-semibold flex items-center gap-2">
+                    <HiBriefcase className="text-accent shrink-0" size={20} aria-hidden="true" />
+                    {exp.title}
+                  </h3>
+                  <p className="text-lg text-accent mt-1">{exp.company}</p>
+                </div>
+                <p className="font-mono text-xs uppercase tracking-wider text-muted mt-2 md:mt-1.5 md:text-right shrink-0">
+                  {exp.duration} • {exp.location}
+                </p>
               </div>
-            </div>
-          </motion.div>
+
+              <ul className="space-y-2.5 mb-5 text-muted leading-relaxed">
+                {exp.responsibilities.map((resp, i) => (
+                  <li key={i} className="flex items-start">
+                    <span className="text-accent mr-3 mt-[0.6rem] w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+                    <span>{resp}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="flex flex-wrap gap-2">
+                {exp.technologies.map((tech) => (
+                  <span
+                    key={tech}
+                    className="px-2.5 py-1 font-mono text-xs border border-line bg-raised/60 text-ink/80 rounded-md"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </Card>
+          </motion.li>
         ))}
-      </div>
+      </ol>
     </Section>
   );
 }

@@ -28,7 +28,7 @@ export default function Projects() {
   ];
 
   return (
-    <Section id="projects" title="Projects" subtitle="Things I've built">
+    <Section id="projects" number="04" title="Projects" subtitle="Things I've built">
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {projects.map((project, index) => (
           <motion.div
@@ -39,12 +39,15 @@ export default function Projects() {
             transition={{ duration: 0.6, delay: index * 0.1 }}
           >
             <Card hover className="h-full flex flex-col">
-              <h3 className="text-xl font-bold mb-3">
-                {project.comingSoon && <span className="text-sm text-gray-500 mr-2">🚧</span>}
-                {project.title}
-              </h3>
+              <div className="flex items-center justify-between gap-3 mb-6">
+                <span className="font-mono text-xs text-muted">{String(index + 1).padStart(2, "0")}</span>
+                {project.comingSoon && (
+                  <span className="text-sm" role="img" aria-label="Coming soon">🚧</span>
+                )}
+              </div>
+              <h3 className="text-2xl font-semibold mb-3">{project.title}</h3>
 
-              <p className="text-gray-600 dark:text-gray-400 mb-4 flex-grow">
+              <p className="text-muted leading-relaxed mb-6 flex-grow">
                 {project.description}
               </p>
 
@@ -52,7 +55,7 @@ export default function Projects() {
                 {project.technologies.map((tech) => (
                   <span
                     key={tech}
-                    className="px-3 py-1 text-sm bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-full"
+                    className="px-2.5 py-1 font-mono text-xs border border-line bg-raised/60 text-ink/80 rounded-md"
                   >
                     {tech}
                   </span>
@@ -66,7 +69,7 @@ export default function Projects() {
                       href={project.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2 text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors"
+                      className="flex items-center gap-2 text-accent hover:text-accent-strong transition-colors"
                     >
                       <HiCode size={20} />
                       <span>Code</span>
@@ -77,7 +80,7 @@ export default function Projects() {
                       href={project.demo}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2 text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors"
+                      className="flex items-center gap-2 text-accent hover:text-accent-strong transition-colors"
                     >
                       <HiExternalLink size={20} />
                       <span>Demo</span>
