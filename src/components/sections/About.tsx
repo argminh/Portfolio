@@ -8,7 +8,7 @@ const credentials = [
     heading: "Education",
     items: [
       { title: "Bachelor of Mathematics (Statistics major)", detail: "University of Queensland · GPA 6.6/7" },
-      { title: "Master of Data Science", detail: "University of Queensland · some coursework completed, degree not awarded" },
+      { title: "Master of Data Science", detail: "University of Queensland · part-time coursework while working, not completed" },
     ],
   },
   {
@@ -44,15 +44,17 @@ export default function About() {
         <div>
           <h3 className="text-2xl font-semibold mb-5">My Journey</h3>
           <p className="text-muted leading-relaxed mb-4">
-            I studied a Bachelor of Mathematics with a Statistics major (GPA 6.6/7) at the University of Queensland, followed by
-            coursework in the Master of Data Science, building a strong foundation in statistical modelling, machine learning,
-            and computational mathematics. From there I spent three years pricing motor insurance at Auto &amp; General and two years
-            building catastrophe claims forecasting systems at Sedgwick.
+            I&apos;ve always liked figuring out how things work, which is probably how I ended up doing a maths degree at UQ.
+            After that I spent three years at Auto &amp; General working out what car insurance should cost, and I chipped away
+            at a Master of Data Science part-time while I was there. Then I moved to Sedgwick for two years, predicting how
+            severe claims would get when storms and floods hit.
+          </p>
+          <p className="text-muted leading-relaxed mb-4">
+            Now I&apos;m at BHP, building data pipelines and products that keep track of our equipment and how it&apos;s running.
           </p>
           <p className="text-muted leading-relaxed">
-            Today I&apos;m a Specialist Data Scientist at BHP, where I own maintenance and reliability data products end to end and
-            support the Value Engineering team in assessing asset performance across Copper South Australia. My work spans data
-            pipelines, hypothesis testing and simulation validation, combining rigorous statistical methods with agile delivery.
+            Outside work, I build tools and apps that nobody asked for and nobody needs. I&apos;m also a keen cook, so if my code
+            doesn&apos;t work out, at least dinner usually does.
           </p>
         </div>
 
