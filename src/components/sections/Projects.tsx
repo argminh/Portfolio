@@ -59,7 +59,7 @@ export default function Projects() {
                   <span className="text-sm" role="img" aria-label="Coming soon">🚧</span>
                 )}
                 {project.status && (
-                  <span className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-sage">
+                  <span className="flex items-center gap-1.5 font-mono text-xs text-sage">
                     <span className="w-1.5 h-1.5 rounded-full bg-sage" aria-hidden="true"></span>
                     {project.status}
                   </span>

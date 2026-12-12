@@ -45,7 +45,7 @@
   }
 
   h1, h2, h3 {
-    @apply font-display tracking-tight;
+    @apply font-display tracking-[-0.025em];
   }
 
   ::selection {
@@ -75,6 +75,6 @@
   }
 
   .eyebrow {
-    @apply font-mono text-xs uppercase tracking-[0.2em] text-accent;
+    @apply font-mono text-sm text-accent;
   }
 }
