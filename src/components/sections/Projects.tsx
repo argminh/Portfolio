@@ -55,11 +55,8 @@ export default function Projects() {
             <Card hover className="h-full flex flex-col">
               <div className="flex items-center justify-between gap-3 mb-6">
                 <span className="font-mono text-xs text-muted">{String(index + 1).padStart(2, "0")}</span>
-                {project.comingSoon && (
-                  <span className="text-sm" role="img" aria-label="Coming soon">🚧</span>
-                )}
                 {project.status && (
-                  <span className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-sage">
+                  <span className="flex items-center gap-1.5 font-mono text-xs text-sage">
                     <span className="w-1.5 h-1.5 rounded-full bg-sage" aria-hidden="true"></span>
                     {project.status}
                   </span>

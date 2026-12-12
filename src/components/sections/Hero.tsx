@@ -26,11 +26,11 @@ export default function Hero() {
               transition={{ delay: 0.2 }}
             >
               Hi, I&apos;m{" "}
-              <span className="italic font-normal text-accent">Minh Nguyen</span>
+              <span className="text-accent">Minh Nguyen</span>
             </motion.h1>
 
             <motion.p
-              className="font-mono text-sm md:text-base uppercase tracking-[0.2em] text-sage mb-6"
+              className="font-mono text-sm md:text-base text-sage mb-6"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.4 }}

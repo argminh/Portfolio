@@ -98,7 +98,7 @@ export default function Experience() {
                   </h3>
                   <p className="text-lg text-accent mt-1">{exp.company}</p>
                 </div>
-                <p className="font-mono text-xs uppercase tracking-wider text-muted mt-2 md:mt-1.5 md:text-right shrink-0">
+                <p className="font-mono text-xs text-muted mt-2 md:mt-1.5 md:text-right shrink-0">
                   {exp.duration} • {exp.location}
                 </p>
               </div>
