@@ -13,58 +13,37 @@ type SkillGroup = {
 
 const skillGroups: SkillGroup[] = [
   {
-    category: "Programming",
-    blurb: "Languages I write analysis and production code in.",
+    category: "Languages & Libraries",
+    blurb: "What I write analysis and production code in.",
     core: ["Python", "SQL"],
-    skills: ["R", "SAS", "MATLAB", "LaTeX"],
+    skills: ["R", "SAS", "scikit-learn", "LightGBM", "XGBoost", "PyTorch", "GeoPandas"],
   },
   {
-    category: "Machine Learning & Data Science",
-    blurb: "Modelling libraries, from gradient boosting to deep learning.",
-    core: ["Scikit-Learn", "LightGBM", "XGBoost", "Pandas"],
-    skills: ["PyTorch", "TensorFlow", "Keras", "NumPy", "Matplotlib", "Streamlit"],
+    category: "Modelling",
+    blurb: "Methods drawn from pricing, forecasting and operations work.",
+    core: ["Machine learning", "Predictive modelling", "Statistical modelling"],
+    skills: [
+      "GLMs",
+      "Time series forecasting",
+      "A/B testing",
+      "Hypothesis testing",
+      "Feature engineering",
+      "Model explainability",
+      "Geospatial analysis",
+      "Actuarial methods",
+    ],
   },
   {
-    category: "Methods & Techniques",
-    blurb: "How I approach problems, drawn from pricing, forecasting and operations work.",
-    core: ["Hypothesis testing", "GLMs", "Forecasting"],
-    skills: ["A/B testing", "SHAP explainability", "Actuarial methods", "Simulation validation", "Feature engineering"],
-  },
-  {
-    category: "Mathematical Foundations",
-    blurb: "The statistics and maths underneath the models.",
-    core: ["Statistical modelling"],
-    skills: ["Probabilistic models", "Stochastic processes", "Numerical linear algebra", "Computational mathematics"],
-  },
-  {
-    category: "Cloud & Data Platforms",
-    blurb: "Where the data lives and where models get trained.",
+    category: "Data & Cloud",
+    blurb: "Where the data lives, moves and gets reported.",
     core: ["Snowflake", "GCP"],
-    skills: ["Vertex AI", "AWS SageMaker", "SSMS", "HEX"],
+    skills: ["Vertex AI", "AWS SageMaker", "Hex", "Power BI", "ETL / data pipelines", "Azure DevOps"],
   },
   {
-    category: "AI Tools & NLP",
+    category: "AI & Agents",
     blurb: "Building with LLMs and agentic tooling.",
-    core: ["Claude Code"],
-    skills: ["LlamaIndex", "Model Context Protocol", "Microsoft Foundry (Azure AI Foundry)"],
-  },
-  {
-    category: "BI & Visualisation",
-    blurb: "Dashboards and reporting for internal and client-facing use.",
-    core: ["Power BI"],
-    skills: ["DAX", "SSRS"],
-  },
-  {
-    category: "Geospatial & Location Intelligence",
-    blurb: "Spatial features and catastrophe-area detection.",
-    core: ["GeoPandas"],
-    skills: ["MapInfo (GIS)"],
-  },
-  {
-    category: "Development & Delivery",
-    blurb: "Version control, notebooks and agile delivery tooling.",
-    core: ["Git", "Azure DevOps", "VS Code"],
-    skills: ["GitHub", "GitLab", "Bitbucket", "Jupyter", "Jira", "Confluence", "Linear", "Kiro IDE"],
+    core: ["Claude Code", "MCP"],
+    skills: ["LlamaIndex", "Azure AI Foundry"],
   },
 ];
 
@@ -82,14 +61,14 @@ export default function Skills() {
         </span>
       </div>
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div className="grid md:grid-cols-2 gap-5">
         {skillGroups.map((group, index) => (
           <motion.div
             key={group.category}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: (index % 3) * 0.08 }}
+            transition={{ duration: 0.5, delay: (index % 2) * 0.08 }}
             className="group flex flex-col bg-surface rounded-2xl p-6 border border-line transition-colors duration-300 hover:border-accent/50"
           >
             <div className="flex items-baseline gap-3 mb-2">
