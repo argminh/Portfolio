@@ -49,18 +49,7 @@ const skillGroups: SkillGroup[] = [
 
 export default function Skills() {
   return (
-    <Section id="skills" number="03" title="Skills" subtitle="The toolkit I bring to a problem, grouped by what it's for">
-      <div className="flex items-center gap-5 mb-8 font-mono text-xs text-muted">
-        <span className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-accent" aria-hidden="true"></span>
-          Core, used daily
-        </span>
-        <span className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full border border-line bg-raised" aria-hidden="true"></span>
-          Working knowledge
-        </span>
-      </div>
-
+    <Section id="skills" number="03" title="Skills">
       <div className="grid md:grid-cols-2 gap-5">
         {skillGroups.map((group, index) => (
           <motion.div
