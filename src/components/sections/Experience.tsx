@@ -22,7 +22,7 @@ export default function Experience() {
         "Collaborate with the System Dynamics team, Product Owners, and Scrum Masters to test simulation hypotheses and validate modelling assumptions within an agile delivery framework",
         "Contribute to shared code repositories across multiple projects within the same asset-focused portfolio, supporting consistency and reuse of analytical approaches",
       ],
-      technologies: ["Python", "SQL", "Git", "Jupyter Notebook", "Azure DevOps"],
+      technologies: ["Python", "SQL", "Git", "Jupyter Notebook", "GitLab", "Amazon SageMaker", "Bitbucket", "Kiro", "Snowflake"],
     },
     {
       title: "Data Scientist",
