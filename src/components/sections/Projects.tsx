@@ -26,8 +26,8 @@ export default function Projects() {
       comingSoon: false,
     },
     {
-      title: "Quest Atlas",
-      description: "A personal app that turns everyday tasks into quests. Each one earns XP and air miles to fly a 3D globe to dream destinations, with a crew of AI agents to delegate research, life admin and meal planning to.",
+      title: "Dueparture",
+      description: "A personal app that turns everyday tasks into quests. Each one earns XP and air miles to fly a 3D globe to dream destinations, with a crew of AI agents that help plan the trip: flights, stays, itineraries and travel admin.",
       technologies: ["TypeScript", "Vite", "Globe.gl", "AI Agents"],
       comingSoon: false,
       privateRepo: true,
