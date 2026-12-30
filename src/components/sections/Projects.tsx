@@ -34,10 +34,12 @@ export default function Projects() {
       status: "In progress",
     },
     {
-      title: "More Projects",
-      description: "Additional data science and machine learning projects currently in development. Check back soon for updates.",
-      technologies: ["Python", "Machine Learning", "Data Analytics"],
-      comingSoon: true,
+      title: "Drawlab",
+      description: "Can hot or cold numbers beat chance? Drawlab replays four Australian lotteries one draw at a time, using only past results to pick numbers and comparing both strategies with random selection.",
+      technologies: ["Python", "JavaScript", "Probability", "Backtesting"],
+      comingSoon: false,
+      privateRepo: true,
+      status: "In progress",
     },
   ];
 
